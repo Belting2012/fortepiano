@@ -62,8 +62,8 @@ class SettingsMenu:
             self.on_back()
 
     def draw(self, screen, font):
-        title = font.render("Налаштування", True, (0, 0, 0))
-        screen.blit(title, title.get_rect(center=(self.screen_rect.centerx, 80)))
+        title = font.render("Налаштування", True, (255, 255, 255))
+        screen.blit(title, title.get_rect(center=(self.screen_rect.centerx, 95)))
 
         self.back_btn.draw(screen, font)
         self.volume_slider.draw(screen, font)

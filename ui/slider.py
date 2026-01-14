@@ -50,7 +50,7 @@ class Slider:
                 vtxt = self.value_to_text(self.value)
             else:
                 vtxt = f"{int(self.value)}"
-            text = font.render(f"{self.label}: {vtxt}", True, (0, 0, 0))
+            text = font.render(f"{self.label}: {vtxt}", True, (255, 255, 255))
             screen.blit(text, (self.track_rect.left, self.track_rect.top - 28))
 
         self._hit_rect.center = (hx, hy)

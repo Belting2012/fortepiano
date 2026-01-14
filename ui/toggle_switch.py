@@ -13,7 +13,7 @@ class ToggleSwitch:
         self.bg_on  = (120, 200, 160)
         self.border = (0, 0, 0)
         self.knob   = (255, 255, 255)
-        self.text   = (0, 0, 0)
+        self.text   = (255, 255, 255)
 
     def draw(self, screen, font):
         r = self.rect
