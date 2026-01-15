@@ -1,5 +1,7 @@
 from pygame import Rect, transform, image
 from effects import draw_key_effect, spawn_flying_note, update_and_draw_flying_notes  # нове
+from effects import draw_key_effect, spawn_flash
+
 
 # --- КАРТИНКИ ---
 KEY_UNPRESSED = transform.scale(image.load('assets/images/key_unpressed.png'), (100, 250))

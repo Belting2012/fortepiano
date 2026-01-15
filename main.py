@@ -1,6 +1,7 @@
 from random import choice
 from pygame import *
 from settings import *
+from effects import update_and_draw_flashes
 
 from sounds import load_sounds
 from keys import draw_keys, create_key_rects
@@ -78,7 +79,6 @@ def _on_toggle_random(value: bool):
     else:
         generated_sounds = {}
 
-
 def apply_settings(volume: float, key_count: int):
     global current_volume, num_keys, keys_list, key_rects, pressed_keys
 
@@ -96,7 +96,6 @@ def apply_settings(volume: float, key_count: int):
         keys_list = list(KEYS.keys())[:num_keys]
         key_rects = create_key_rects(num_keys)
         pressed_keys = {i for i in pressed_keys if i < num_keys}
-
 
 def open_settings():
     global screen_mode, settings_menu, random_toggle
@@ -133,11 +132,9 @@ def _play_for_key_name(k: str):
     if snd:
         snd.play()
 
-
 def _play_for_index(i: int):
     if 0 <= i < len(keys_list):
         _play_for_key_name(keys_list[i])
-
 
 # ---------- Buttons ----------
 buttons = [
@@ -164,7 +161,7 @@ while running:
             button.draw(screen, my_font)
 
         draw_keys(screen, key_rects, pressed_keys)
-
+    update_and_draw_flashes(screen)
     display.flip()
 
     for e in event.get():
@@ -193,10 +190,15 @@ while running:
                 pressed_keys.discard(idx)
 
         if e.type == MOUSEBUTTONDOWN:
+            pos = e.pos
             for i, rect in enumerate(key_rects):
-                if rect.collidepoint(e.pos):
+                if rect.collidepoint(pos):
                     _play_for_index(i)
                     pressed_keys.add(i)
+
+                    from effects import spawn_flash
+
+                    spawn_flash(rect)
 
         if e.type == MOUSEBUTTONUP:
             for i in list(pressed_keys):
